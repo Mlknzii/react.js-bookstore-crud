@@ -1,6 +1,5 @@
 import { useState } from "react";
-import SearchBooks from "./components/SearchBooks";
-import { ShoppingBag, Trash, Pencil } from "lucide-react";
+import { Trash, Pencil } from "lucide-react";
 
 function App() {
   const [books, setBooks] = useState([
