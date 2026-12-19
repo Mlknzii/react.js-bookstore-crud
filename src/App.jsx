@@ -11,7 +11,7 @@ function App() {
     price: "",
     quantity: "",
   };
-  useEffect(async () => {
+  useEffect(() => {
     try {
       localStorage.setItem("books-app", JSON.stringify(books));
     } catch (error) {
@@ -124,7 +124,7 @@ function App() {
 
   return (
     <main className="app">
-      <div className="container max-w-4xl mx-auto">
+      <div className="container max-w-4xl mx-auto px-5 md:px-0">
         <h1 className=" text-4xl font-medium text-center my-5">Bookstore</h1>
         <form className=" flex flex-col gap-2" onSubmit={handleSubmit}>
           <div>
