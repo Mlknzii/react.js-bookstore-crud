@@ -216,9 +216,7 @@ function App() {
             {successMessage}
           </p>
         )}
-        <section>
-          <SearchBooks />
-        </section>
+
         <section>
           <h2 className=" text-2xl font-medium my-5">Books</h2>
           <div className=" grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
@@ -231,12 +229,6 @@ function App() {
                 </p>
                 <p className=" text-gray-600">Quantity: {book.quantity}</p>
                 <div className=" mt-4 flex gap-2">
-                  <button
-                    aria-label="Add to Cart"
-                    className="  text-gray-600 p-1 rounded-lg"
-                  >
-                    <ShoppingBag className=" inline-block" size={20} />
-                  </button>
                   <button
                     aria-label="Delete"
                     className="  text-gray-600 p-1 rounded-lg"
