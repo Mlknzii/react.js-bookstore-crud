@@ -15,9 +15,7 @@ body {
   @apply w-full min-h-screen bg-slate-100;
 }
 .form-input {
-  padding: 6px 2px;
-  border: 1px solid #000;
-  border-radius: 6px;
+  @apply w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm;
 }
 .btn {
   padding: 5px 12px;

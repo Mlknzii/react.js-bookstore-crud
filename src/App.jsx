@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import BookForm from "./components/BookForm";
 import Books from "./components/Books";
 import DeleteAlert from "./components/DeleteAlert";
+import SearchBooks from "./components/SearchBooks";
 
 function App() {
   const [books, setBooks] = useState(
@@ -26,6 +27,7 @@ function App() {
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [formData, setFormData] = useState(initialBookForm);
+  const [searchQuery, setSearchQuery] = useState("");
 
   function handleChange(e) {
     setSuccessMessage("");
@@ -35,7 +37,9 @@ function App() {
       [e.target.name]: e.target.value,
     }));
   }
-
+  const filteredBooks = books.filter((book) =>
+    book.title.toLowerCase().includes(searchQuery.toLowerCase()),
+  );
   function handleSubmit(e) {
     e.preventDefault();
     setSuccessMessage("");
@@ -153,9 +157,12 @@ function App() {
             {errorMessage}
           </p>
         )}
-
+        <SearchBooks
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+        />
         <Books
-          books={books}
+          books={filteredBooks}
           setDeleteId={setDeleteId}
           handleUpdate={handleUpdate}
         />
